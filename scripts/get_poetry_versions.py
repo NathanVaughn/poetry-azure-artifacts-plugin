@@ -2,7 +2,7 @@ import json
 import os
 import urllib.request
 
-import tomllib  # ty:ignore[unresolved-import]
+import tomllib  # ty:ignore[import-not-found]
 
 
 def main():

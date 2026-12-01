@@ -13,7 +13,7 @@ from poetry.utils.authenticator import Authenticator
 
 try:
     from poetry.exceptions import (
-        PoetryException as PoetryError,  # ty:ignore[unresolved-import]
+        PoetryException as PoetryError,  # ty:ignore[missing-module-member]
     )
 except ImportError:
     from poetry.exceptions import PoetryError
