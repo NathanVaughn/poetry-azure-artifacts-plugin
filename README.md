@@ -14,7 +14,7 @@ care of authentication with Azure Artifacts feeds. This is heavily based on
 
 ## Usage
 
-This plugin requires Python 3.9+ which is a bit less lenient than Poetry itself.
+This plugin requires Python 3.11+ and Poetry 2.5.1+.
 
 Install this plugin with
 
