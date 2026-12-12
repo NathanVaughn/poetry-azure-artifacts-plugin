@@ -44,7 +44,7 @@ jobs:
       fail-fast: false
       matrix:
         poetry_version: ${{ fromJSON(needs.bake.outputs.poetry_versions) }}
-        python_version: ["3.14", "3.13", "3.12", "3.11", "3.10"]
+        python_version: ["3.14", "3.13", "3.12", "3.11"]
 
     if: "${{ !contains(github.event.head_commit.message, 'ci skip') }}"
 
@@ -78,5 +78,6 @@ jobs:
           uv tool install --with ./dist/poetry_azure_artifacts_plugin*.whl poetry==${{ matrix.poetry_version }} --python ${{ matrix.python_version }}
 
       - name: Test Poetry
-        # at least make sure it doesn't crash
-        run: poetry lock --directory=testproject
+        run: |
+          poetry self show plugins | grep -F poetry-azure-artifacts-plugin
+          poetry lock --directory=testproject
